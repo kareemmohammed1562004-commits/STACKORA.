@@ -197,3 +197,5 @@ input,select{font-size:16px!important}
  .side a{white-space:normal;font-size:.58rem;line-height:1.15;justify-content:flex-start;overflow:hidden;word-break:keep-all}
  .side{gap:2px}
 }
+.burger{display:none}
+@media(max-width:800px){.burger{display:flex;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;background:#0d2a6e;border:1px solid var(--line);border-radius:12px;padding:0 11px}.burger span{height:2px;background:#fff}.mlinks{display:none!important;flex-direction:column}.mlinks.open{display:flex!important}}
