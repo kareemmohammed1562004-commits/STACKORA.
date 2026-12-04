@@ -38,6 +38,7 @@
             ><a href="#courses">الكورسات</a><a href="#about">حول المنصة</a
             ><a href="#contact">تواصل معنا</a>
           </div>
+          <button class="burger" id="burger" type="button"><span></span><span></span><span></span></button>
           <button class="btn-login" id="btnAdmin">
             <svg class="i" viewBox="0 0 24 24">
               <circle cx="12" cy="8" r="4" />
@@ -45,7 +46,7 @@
             >دخول
           </button>
         </div>
-        <div class="mlinks">
+        <div class="mlinks" id="mlinks">
           <a href="#home">الرئيسية</a><a href="#courses">الكورسات</a
           ><a href="#access">تسجيل الدخول</a><a href="#contact">تواصل معنا</a>
         </div>
@@ -351,5 +352,6 @@
     </div>
 
     <script src="script.js"></script>
+      <script>document.getElementById("burger").onclick=function(){document.getElementById("mlinks").classList.toggle("open")}</script>
   </body>
 </html>
