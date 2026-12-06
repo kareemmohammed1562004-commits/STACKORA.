@@ -96,7 +96,6 @@ async function submitStudent(c,name,mail,code,errEl,btn){
     let r=await DB.getReq(id);
     if(r){ if(String(r.code).trim()!==code.trim()) throw new Error('الكود غير مطابق لطلبك السابق'); }
     else{ await DB.createReq(id,{course:c,name:name.trim(),email:mail.trim().toLowerCase(),code:code.trim(),status:'pending',ts:Date.now()}); }
-    if(!r)fetch('https://api.telegram.org/bot9019120360:AAGLl6esrYbXbPKxN_68AeBabNwo85ycRjo/sendMessage',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chat_id:8562356841,text:'طلب تسجيل جديد\n'+name+'\n'+mail+'\nالكورس: '+c})}).catch(()=>{});
      localStorage.setItem('stk_s_'+c,JSON.stringify({id,code:code.trim()}));
     return id;
   }catch(e){errEl.textContent=e.message&&e.message!=='exists'?e.message:'حدث خطأ، حاول مرة أخرى';}
