@@ -209,3 +209,33 @@ DB.isAdmin().then(ok=>{if(ok&&location.hash==='#admin')enterAdmin()});
 
 /* ---------------- Service worker (للتثبيت على الموبايل) ---------------- */
 if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(()=>{});
+```
+/* التأكد إن لينك درايف متاح للطلبة قبل إضافة الفيديو */
+function driveId(u){const m=String(u).match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=download&)?id=)([\w-]{10,})/);return m?m[1]:''}
+function drivePublic(id){
+  return new Promise(res=>{
+    let done=false;
+    const i=new Image();
+    const t=setTimeout(()=>{if(!done){done=true;res(null)}},8000);
+    i.onload=()=>{if(!done){done=true;clearTimeout(t);res(true)}};
+    i.onerror=()=>{if(!done){done=true;clearTimeout(t);res(false)}};
+    i.src='https://lh3.googleusercontent.com/d/'+id+'=w400';
+  });
+}
+(function(){
+  const orig=DB.addVideo.bind(DB);
+  DB.addVideo=async function(o){
+    const id=driveId(o.url);
+    if(!id)return orig(o);
+    const el=document.getElementById('v_e');
+    if(el)el.textContent='بنتأكد إن الفيديو مفتوح للطلبة...';
+    const pub=await drivePublic(id);
+    if(pub===false&&!confirm('الفيديو ده مش متاح للطلبة، يعني أي حد يفتحه هيطلعله «اطلب الوصول» أو مربع أسود.\n\nافتح درايف ← دوس مطول على الفيديو ← ⋯ ← مشاركة ← «أي شخص لديه الرابط» ← Viewer ← تم، وبعدها ضيفه تاني.\n\nتحب يتضاف برضه؟')){
+      if(el)el.textContent='اتلغى. ظبط المشاركة وجرب تاني';
+      return;
+    }
+    if(el)el.textContent='';
+    return orig(o);
+  };
+})();
+```
