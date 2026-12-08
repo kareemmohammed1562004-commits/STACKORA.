@@ -354,6 +354,38 @@
     <script src="script.js"></script>
      <script>document.getElementById("burger").onclick=function(){document.getElementById("mlinks").classList.toggle("open")}</script>
  <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js')}</script>
-  
+ 
+    /* ===== زر فتح المحاضرة على درايف ===== */
+(function(){
+  var DRIVE=/drive\.google\.com\/file\/d\/([\w-]+)/, busy=false;
+  function addLinks(){
+    if(busy)return; busy=true;
+    try{
+      var cards=document.querySelectorAll('#cp_body .vcard');
+      for(var i=0;i<cards.length;i++){
+        var card=cards[i];
+        if(card.querySelector('.drv-open'))continue;
+        var ifr=card.querySelector('.vbox iframe');
+        if(!ifr)continue;
+        var m=(ifr.getAttribute('src')||'').match(DRIVE);
+        if(!m)continue;
+        var a=document.createElement('a');
+        a.className='go drv-open';
+        a.href='https://drive.google.com/file/d/'+m[1]+'/view';
+        a.target='_blank';
+        a.rel='noopener';
+        a.setAttribute('aria-label','Open in Drive');
+        a.style.cssText='margin:12px 14px;width:calc(100% - 28px);text-decoration:none;font-size:.95rem';
+        a.innerHTML='<svg class="i" viewBox="0 0 24 24" style="width:1.1em"><path d="M14 3h7v7M21 3l-9 9M10 5H5a2 2 0 00-2 2v12a2 2 0 002 2h12a2 2 0 002-2v-5"/></svg>فتح على درايف';
+        card.appendChild(a);
+      }
+    }finally{busy=false}
+  }
+  function boot(){
+    addLinks();
+    new MutationObserver(addLinks).observe(document.body,{childList:true,subtree:true});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+})();
   </body>
 </html>
