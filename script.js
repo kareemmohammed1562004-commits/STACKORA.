@@ -119,7 +119,7 @@ function showCourse(c,id,code){
     if(req.status==='pending'){b.innerHTML=`<div class="stat"><div class="big">⏳</div><h3>طلبك قيد المراجعة</h3><p>أهلاً ${esc(req.name)}، هيتم إشعارك فور موافقة المشرف. ممكن تسيب الصفحة مفتوحة وهتتفتح لوحدها.</p></div>`;return}
     if(req.status==='rejected'){b.innerHTML=`<div class="stat"><div class="big">🚫</div><h3>تم رفض الطلب</h3><p>تواصل مع المشرف لو شايف إن في خطأ.</p></div>`;return}
     const list=vids.filter(v=>v.course===c).sort((a,b)=>(a.ts||0)-(b.ts||0));
-    b.innerHTML=list.length?`<div class="vgrid">${list.map((v,i)=>`<div class="vcard"><h4>${i+1}. ${esc(v.title)}</h4><div class="vbox">${embed(v.url)}</div></div>`).join('')}</div>`:'<div class="empty">لا توجد فيديوهات مضافة بعد. تابعنا قريباً.</div>';
+    b.innerHTML=list.length?`<div class="vgrid">${list.map((v,i)=>`<div class="vcard"><h4>${esc(v.title)}</h4><div class="vbox">${embed(v.url)}</div></div>`).join('')}</div>`:'<div class="empty">لا توجد فيديوهات مضافة بعد. تابعنا قريباً.</div>';
   };
   const drawn={r:false};
   unR();unV(); $('#cp_body').innerHTML='<div class="stat"><p>جاري التحميل...</p></div>';
